@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phish-Shield - Advanced Phishing Protection</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- ✅ Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="header-left">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+          </svg>
+          <span class="logo-text">Phish-Shield</span>
+        </div>
+        <nav class="nav">
+          <a href="#" class="nav-link active" data-section="dashboard">Dashboard</a>
+          <a href="#" class="nav-link" data-section="scanner">URL Scanner</a>
+          <a href="#" class="nav-link" data-section="analytics">Analytics</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Dashboard -->
+    <section class="section active" id="dashboard">
+      <div class="hero">
+        <div class="hero-content">
+          <h1 class="hero-title">Advanced Phishing Protection</h1>
+          <p class="hero-subtitle">Protect yourself and your organization from malicious websites</p>
+
+          <div class="scanner-box">
+            <div class="scanner-input-group">
+              <input type="url" id="urlInput" class="scanner-input"
+                placeholder="Enter URL to scan (e.g., https://example.com)" />
+              <button class="btn-scan" id="scanBtn">
+                <span class="btn-text">Scan Now</span>
+                <div class="btn-loader hidden"></div>
+              </button>
+            </div>
+            <div class="scan-result hidden" id="scanResult">
+              <div class="result-header">
+                <div class="result-status" id="resultStatus"></div>
+                <div class="result-url" id="resultUrl"></div>
+              </div>
+              <div class="result-details" id="resultDetails"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-content">
+            <div class="stat-value" id="urlsScanned">0</div>
+            <div class="stat-label">URLs Scanned Today</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-content">
+            <div class="stat-value" id="threatsDetected">0</div>
+            <div class="stat-label">Threats Detected</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-content">
+            <div class="stat-value" id="protectionRate">0%</div>
+            <div class="stat-label">Protection Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="activity-section">
+        <h2 class="section-title">Recent Activity</h2>
+        <div class="activity-feed" id="activityFeed"></div>
+      </div>
+    </section>
+
+    <!-- URL Scanner -->
+    <section class="section" id="scanner">
+      <div class="scanner-section">
+        <h2 class="section-title">Advanced URL Scanner</h2>
+        <div class="scanner-enhanced">
+          <div class="form-group">
+            <label class="form-label">URL to Scan</label>
+            <input type="url" class="form-control" id="enhancedUrlInput" placeholder="https://example.com" />
+          </div>
+          <button class="btn btn--primary" id="enhancedScanBtn">Deep Scan</button>
+
+          <div class="scan-progress hidden" id="scanProgress">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-text" id="progressText">Initializing scan...</div>
+          </div>
+
+          <div class="scan-results hidden" id="enhancedResults"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics -->
+    <section class="section" id="analytics">
+      <h2 class="section-title">Security Analytics</h2>
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <h3 class="chart-title">Recent Activity (Last 7 Days)</h3>
+          <canvas id="activityBarChart" height="300"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3 class="chart-title">Overall Threat Distribution</h3>
+          <canvas id="threatPieChart" height="300"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
